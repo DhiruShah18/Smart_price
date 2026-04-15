@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "SmartPrice — Price Comparison",
+  "version": "1.0.0",
+  "description": "Compare product prices across Amazon, Flipkart, Meesho, and Croma instantly",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "http://localhost/*",
+    "https://www.amazon.in/*",
+    "https://www.flipkart.com/*",
+    "https://dl.flipkart.com/*",
+    "https://www.meesho.com/*",
+    "https://www.croma.com/*"
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SmartPrice",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

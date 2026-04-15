@@ -1,0 +1,21 @@
+{
+  "name": "smartprice-scraper-service",
+  "version": "1.0.0",
+  "description": "Puppeteer-stealth scraping service for SmartPrice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "puppeteer": "^22.0.0",
+    "axios": "^1.7.2",
+    "p-limit": "^3.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPrice</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<!-- NAV TABS -->
+<div class="nav">
+  <button class="tab-btn active" data-tab="search">
+    <span>🔍</span> Search
+  </button>
+  <button class="tab-btn" data-tab="link">
+    <span>🔗</span> Link
+  </button>
+  <button class="tab-btn" data-tab="saved">
+    <span>❤️</span> Saved
+  </button>
+</div>
+
+<!-- SEARCH TAB -->
+<div id="tab-search" class="tab-content active">
+  <div class="search-box">
+    <input id="keywordInput" type="text" placeholder="iPhone 15, Samsung TV…" />
+    <button id="searchBtn" class="btn-primary">Compare</button>
+  </div>
+  <div class="chips">
+    <button class="chip" onclick="doSearch('iPhone 15')">📱 iPhone 15</button>
+    <button class="chip" onclick="doSearch('Samsung TV')">📺 Samsung TV</button>
+    <button class="chip" onclick="doSearch('MacBook Air')">💻 MacBook</button>
+    <button class="chip" onclick="doSearch('OnePlus 12')">🔥 OnePlus</button>
+  </div>
+</div>
+
+<!-- LINK TAB -->
+<div id="tab-link" class="tab-content">
+  <div class="search-box">
+    <input id="linkInput" type="url" placeholder="Paste product link…" />
+    <button id="linkBtn" class="btn-primary">Find Best Price</button>
+  </div>
+  <div class="store-pills">
+    <span>🛍️ Amazon • Flipkart • Meesho • Croma</span>
+  </div>
+</div>
+
+<!-- SAVED TAB -->
+<div id="tab-saved" class="tab-content">
+  <div id="savedList"></div>
+  <div id="savedEmpty" class="empty-state">
+    <span>🤍 No saved products yet</span>
+  </div>
+</div>
+
+<!-- LOADING STATE -->
+<div id="loadingState" class="modal" style="display:none">
+  <div class="loading-ring"></div>
+  <div class="loading-label">Scanning stores…</div>
+</div>
+
+<!-- ERROR STATE -->
+<div id="errorState" class="modal error-modal" style="display:none">
+  <div class="error-icon">⚠️</div>
+  <div id="errorMsg"></div>
+  <button class="btn-secondary" onclick="closeError()">OK</button>
+</div>
+
+<!-- RESULTS -->
+<div id="resultsContainer" style="display:none">
+  <!-- Best Price Banner -->
+  <div id="winnerBanner" class="winner-banner">
+    <div>
+      <div class="winner-store" id="winnerStore">Amazon</div>
+      <div class="winner-price" id="winnerPrice">₹72,999</div>
+    </div>
+    <a id="winnerBtn" href="#" target="_blank" class="btn-buy">Buy Now ↗</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat"><span id="sStores">—</span> Stores</div>
+    <div class="stat"><span id="sSavings">—</span> Save</div>
+  </div>
+
+  <!-- Results Grid -->
+  <div id="resultsGrid" class="results-grid"></div>
+</div>
+
+<script src="utils/constants.js"></script>
+<script src="utils/cache.js"></script>
+<script src="utils/link-parser.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
